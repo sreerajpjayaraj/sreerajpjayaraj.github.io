@@ -45,15 +45,10 @@ h1.intro {
     position: absolute;
     top: -17px;
 }
-.profile-pic {
-    background: #fff url(../images/sreeraj.jpg) no-repeat center;
-    height: 200px;
-    width: 100%;
-    background-size: 100%;
-    background-blend-mode: luminosity;
-}
-.desc {
-    margin-top: 50px;
+.profile-pic img {
+    height: auto;
+    max-width: 100%;
+    mix-blend-mode: luminosity;
 }
 
 @media (max-width: 767px) {

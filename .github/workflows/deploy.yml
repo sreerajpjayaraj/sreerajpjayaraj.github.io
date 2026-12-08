@@ -4,6 +4,7 @@ on:
   push:
     branches: [ master ]
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -29,7 +30,7 @@ jobs:
           cache: "npm"
 
       - name: Install dependencies
-        run: npm ci --legacy-peer-deps
+        run: npm ci
 
       - name: Build static site with Astro
         run: npm run build

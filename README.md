@@ -8,19 +8,19 @@ Hosted on [GitHub Pages](https://sreerajpjayaraj.github.io).
 
 ## Features
 
-- **Blazing Fast (100/100 Lighthouse)**: Pure pre-rendered static HTML with zero runtime JavaScript overhead on content pages.
+- **Blazing Fast (Zero-JS Content Pages)**: Pure pre-rendered static HTML with zero runtime JavaScript overhead on content pages.
 - **Full SEO & Discoverability**:
   - Auto-generated `sitemap-index.xml` via `@astrojs/sitemap`.
   - Auto-generated RSS 2.0 feed (`/rss.xml`) via `@astrojs/rss`.
   - Schema.org JSON-LD (`Person` on Homepage, `BlogPosting` on Articles).
   - Open Graph and Twitter Cards with large image previews.
-  - Semantic HTML5 with search engine friendly URLs (`/blog/<slug>/`).
+  - Semantic HTML5 with search-engine-friendly URLs (`/blog/<slug>/`).
 - **Interactive Blog & Search**:
-  - Filterable by tags (Drupal, Architecture, Web Performance, Frontend).
+  - Filterable by tags (Drupal, Shopify, AI & ML, Architecture, Web Performance, Frontend).
   - Instant client-side search across titles, descriptions, and tags.
 - **Periodic AI Blog Generator**:
-  - GitHub Actions cron workflow (`.github/workflows/ai-blog-generator.yml`) publishes in-depth technical articles on a scheduled cadence.
-  - Powered by Google Gemini API / Antigravity SDK.
+  - GitHub Actions cron workflow (`.github/workflows/ai-blog-generator.yml`) publishes technical articles weekly and automatically triggers site rebuild & deployment.
+  - Powered by Google Gemini API.
 
 ---
 
@@ -30,20 +30,19 @@ Hosted on [GitHub Pages](https://sreerajpjayaraj.github.io).
 ├── .github/
 │   └── workflows/
 │       ├── deploy.yml               # GitHub Pages deployment workflow
-│       └── ai-blog-generator.yml    # Weekly automated AI article publisher
+│       └── ai-blog-generator.yml    # Weekly automated AI article publisher + deploy
 ├── public/                          # Static assets (images, favicons, robots.txt)
 ├── scripts/
 │   └── generate_post.py             # Python script for AI post generation
 ├── src/
-│   ├── components/                  # Navbar, Hero, About, Skills, Experience, BlogCard, Footer
+│   ├── components/                  # Navbar, Hero, About, Skills, Experience, BlogCard, Contact, Footer
 │   ├── content/
 │   │   └── blog/                    # Markdown articles with YAML frontmatter
 │   ├── layouts/                     # BaseLayout (SEO), BlogPostLayout
 │   ├── pages/                       # index.astro, blog/index.astro, blog/[...slug].astro, rss.xml.js
-│   ├── styles/                      # Tailwind & custom CSS variables
+│   ├── styles/                      # Tailwind CSS v4 & custom theme variables
 │   └── content.config.ts            # Type-safe Zod schema validation
-├── astro.config.mjs                 # Astro configuration & integrations
-└── tailwind.config.mjs              # Tailwind CSS configuration
+└── astro.config.mjs                 # Astro configuration & integrations
 ```
 
 ---
@@ -52,7 +51,7 @@ Hosted on [GitHub Pages](https://sreerajpjayaraj.github.io).
 
 ### 1. Install Dependencies
 ```bash
-npm install --legacy-peer-deps
+npm install
 ```
 
 ### 2. Start Dev Server
@@ -61,7 +60,7 @@ npm run dev
 ```
 Open `http://localhost:4321` in your browser.
 
-### 3. Build for Production
+### 3. Build & Preview Production Output
 ```bash
 npm run build
 npm run preview
@@ -74,7 +73,7 @@ npm run preview
 You can generate new technical articles on demand using the included Python generator:
 
 ```bash
-# Set your Gemini API key (optional for demo fallback)
+# Set your Gemini API key (optional; uses fallback template without a key)
 export GEMINI_API_KEY="your_api_key_here"
 
 # Run generator
@@ -87,6 +86,7 @@ The script picks an architectural topic, drafts the article in Markdown with fro
 
 ## GitHub Pages Deployment Setup
 
-1. In your GitHub repository: Go to **Settings** > **Pages**.
+1. In your GitHub repository, go to **Settings** > **Pages**.
 2. Under **Build and deployment > Source**, select **GitHub Actions**.
-3. (Optional) For automated weekly AI blog posts, add your Gemini API Key in **Settings** > **Secrets and variables** > **Actions** as `GEMINI_API_KEY`.
+3. Push to `master` — `.github/workflows/deploy.yml` will build Astro and publish `./dist` to GitHub Pages automatically.
+4. (Optional) For automated weekly AI blog posts, add your Gemini API Key in **Settings** > **Secrets and variables** > **Actions** as `GEMINI_API_KEY`.

@@ -1,0 +1,36 @@
+{
+  "name": "sreerajpjayaraj.github.io",
+  "version": "1.0.0",
+  "description": "Personal developer portfolio and blog of Sreeraj Puthiyedath",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sreerajpjayaraj/sreerajpjayaraj.github.io.git"
+  },
+  "keywords": [
+    "drupal",
+    "web-developer",
+    "portfolio",
+    "blog",
+    "astro"
+  ],
+  "author": "Sreeraj Puthiyedath",
+  "license": "MIT",
+  "dependencies": {
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/tailwind": "^6.0.2",
+    "astro": "^7.3.1",
+    "tailwindcss": "^3.4.19"
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.20"
+  }
+}

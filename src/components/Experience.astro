@@ -1,0 +1,67 @@
+---
+const experiences = [
+  {
+    role: "Senior Software Engineer / Tech Lead",
+    company: "Assyst Inc.",
+    period: "Present",
+    location: "Kozhikode, India",
+    description: "Leading enterprise web solutions, Drupal CMS migrations, API architecture, and mentoring engineering teams. Spearheading modern frontend integrations and headless publishing workflows.",
+    highlights: ["Enterprise Drupal 9/10/11 Architecture", "Performance & Core Web Vitals Optimization", "Custom API & Integration Middleware", "Mentoring & Agile Delivery"]
+  },
+  {
+    role: "Software Engineer & Web Developer",
+    company: "Assyst Inc.",
+    period: "Earlier Roles",
+    location: "India",
+    description: "Engineered scalable web applications, responsive corporate portals, Drupal custom themes and modules, and telephony/IVR integrations.",
+    highlights: ["Custom Drupal Module & Theme Development", "Cross-Browser UX & Responsive Design", "Database Optimization & RESTful APIs"]
+  }
+];
+---
+
+<section id="experience" class="py-16 md:py-24 border-t border-slate-200 bg-slate-100/50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-xs uppercase tracking-widest text-brand-600 font-semibold mb-2">Career Milestones</h2>
+      <p class="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+        Work &amp; Experience
+      </p>
+    </div>
+
+    <div class="max-w-3xl mx-auto space-y-8 relative before:absolute before:inset-0 before:left-3.5 sm:before:left-4 before:w-0.5 before:bg-gradient-to-b before:from-brand-500 before:via-sky-400 before:to-transparent">
+      {experiences.map((item) => (
+        <div class="relative pl-10 sm:pl-12 group">
+          <!-- Timeline node dot -->
+          <div class="absolute left-2 sm:left-2.5 top-1.5 w-3.5 h-3.5 rounded-full bg-white border-2 border-brand-600 group-hover:bg-brand-600 transition-colors shadow-sm"></div>
+
+          <div class="glass-card p-6 rounded-2xl border border-slate-200 bg-white shadow-sm hover:border-slate-300 transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+              <h3 class="font-display text-xl font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
+                {item.role}
+              </h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200 w-fit">
+                {item.period}
+              </span>
+            </div>
+
+            <div class="text-sm text-slate-600 font-medium mb-3">
+              <span class="text-slate-900 font-semibold">{item.company}</span> &bull; {item.location}
+            </div>
+
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+              {item.description}
+            </p>
+
+            <div class="flex flex-wrap gap-2">
+              {item.highlights.map((h) => (
+                <span class="text-[11px] px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-medium">
+                  {h}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

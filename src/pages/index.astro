@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Skills from "../components/Skills.astro";
+import Experience from "../components/Experience.astro";
+import BlogCard from "../components/BlogCard.astro";
+import Contact from "../components/Contact.astro";
+import { getCollection } from "astro:content";
+
+const allPosts = await getCollection("blog");
+const latestPosts = allPosts
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout>
+  <!-- Hero Section -->
+  <Hero />
+
+  <!-- About Section -->
+  <About />
+
+  <!-- Skills & Core Stack -->
+  <Skills />
+
+  <!-- Experience & Career Timeline -->
+  <Experience />
+
+  <!-- Latest Blog Posts Showcase -->
+  <section id="blog-preview" class="py-16 md:py-24 border-t border-slate-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div>
+          <h2 class="text-xs uppercase tracking-widest text-brand-600 font-semibold mb-2">Technical Insights</h2>
+          <p class="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+            Latest Articles
+          </p>
+        </div>
+        <a
+          href="/blog"
+          class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700 transition-colors w-fit"
+        >
+          View All Articles
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {latestPosts.map((post) => (
+          <BlogCard post={post} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <Contact />
+</BaseLayout>

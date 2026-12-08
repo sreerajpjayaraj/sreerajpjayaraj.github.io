@@ -26,13 +26,15 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: "npm"
 
       - name: Install dependencies
         run: npm ci
 
       - name: Build static site with Astro
+        env:
+          ASTRO_TELEMETRY_DISABLED: 1
         run: npm run build
 
       - name: Upload GitHub Pages artifact

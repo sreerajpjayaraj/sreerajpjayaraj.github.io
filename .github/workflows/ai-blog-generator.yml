@@ -5,11 +5,24 @@ on:
     # Run every Monday at 09:00 UTC (14:30 IST)
     - cron: '0 9 * * 1'
   workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional custom blog topic (leave blank to pick from topic pool)"
+        required: false
+        type: string
+      focus:
+        description: "Optional key points or target audience (e.g. Shopify brands, CTOs, code examples)"
+        required: false
+        type: string
 
 permissions:
   contents: write
   pages: write
   id-token: write
+
+concurrency:
+  group: "ai-blog-generator"
+  cancel-in-progress: false
 
 jobs:
   generate:
@@ -22,6 +35,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -31,6 +45,8 @@ jobs:
       - name: Run AI Blog Post Generator
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CUSTOM_TOPIC: ${{ inputs.topic }}
+          CUSTOM_FOCUS: ${{ inputs.focus }}
         run: |
           python scripts/generate_post.py
 
@@ -45,6 +61,7 @@ jobs:
             echo "published=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore(blog): publish new AI-generated technical article"
+            git pull --rebase origin master
             git push origin master
             echo "published=true" >> "$GITHUB_OUTPUT"
           fi

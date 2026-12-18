@@ -1,20 +1,58 @@
 ---
 const experiences = [
   {
-    role: "Project Lead & Senior Software Engineer",
-    company: "Enterprise Web & E-Commerce Solutions",
-    period: "Present",
-    location: "Kozhikode, India",
-    description: "Leading enterprise web solutions, Drupal CMS migrations, Shopify headless storefronts, AI-driven automation pipelines, and mentoring engineering teams.",
-    highlights: ["Enterprise Drupal 9/10/11 Architecture", "Shopify & Headless Storefronts", "AI Agents & Content Automation", "Performance & Core Web Vitals"]
+    role: "Project Manager",
+    company: "Seamedia E-Commerce Solutions",
+    companyUrl: "https://www.linkedin.com/company/seamedia/posts/",
+    period: "Jul 2026 – Present",
+    duration: "Full-time",
+    location: "Kakkenchery, Malappuram, Kerala · On-site",
+    description:
+      "Leading end-to-end delivery of e-commerce platforms and client web initiatives, coordinating cross-functional engineering and design teams, and driving Shopify and AI-powered workflow solutions.",
+    highlights: [
+      "E-Commerce & Shopify Delivery",
+      "Project & Team Management",
+      "Client Stakeholder Alignment",
+      "AI Content & Workflow Automation"
+    ]
   },
   {
-    role: "Software Engineer & Web Developer",
-    company: "Full-Stack & CMS Development",
-    period: "Earlier Roles",
-    location: "India",
-    description: "Engineered scalable web applications, responsive corporate portals, custom Drupal themes and modules, and standards-compliant front-end interfaces.",
-    highlights: ["Custom Drupal Module & Theme Development", "Cross-Browser UX & Responsive Design", "Database Optimization & RESTful APIs"]
+    role: "Senior Project Leader",
+    company: "PanApps Inc.",
+    companyUrl: "https://www.linkedin.com/company/panapps-inc/",
+    period: "Apr 2019 – Apr 2025",
+    duration: "6 yrs 1 mo",
+    location: "Full-time",
+    description:
+      "Spearheaded technical delivery, team leadership, and full-stack web architecture across enterprise client engagements—combining Drupal theme engineering and Twig templating with modern JavaScript and MongoDB.",
+    highlights: [
+      "Drupal 8 Theme Development & Twig",
+      "HTML5, CSS & JavaScript",
+      "MongoDB & Git",
+      "Team Leadership & Project Management"
+    ]
+  },
+  {
+    role: "Senior Project Leader → Senior Software Engineer",
+    company: "ASSYST",
+    companyUrl: "https://www.linkedin.com/company/17329/",
+    period: "Dec 2013 – Apr 2025",
+    duration: "11 yrs 5 mos",
+    location: "Kochi, India",
+    description:
+      "Progressed through four engineering and leadership roles over 11+ years—architecting scalable CMS portals, mentoring developers, and leading delivery across enterprise web projects.",
+    subRoles: [
+      { title: "Senior Project Leader", period: "Apr 2019 – Apr 2025 · 6 yrs 1 mo" },
+      { title: "Project Leader", period: "Apr 2018 – Mar 2019 · 1 yr · Kochi, India" },
+      { title: "Module Lead", period: "Apr 2015 – Mar 2018 · 3 yrs · Kochi, India" },
+      { title: "Senior Software Engineer", period: "Dec 2013 – Apr 2015 · 1 yr 5 mos · Kochi, India" }
+    ],
+    highlights: [
+      "Enterprise Drupal & Web Engineering",
+      "Module & Theme Architecture",
+      "Team Management & Mentoring",
+      "End-to-End Project Delivery"
+    ]
   }
 ];
 ---
@@ -35,7 +73,7 @@ const experiences = [
           <div class="absolute left-2 sm:left-2.5 top-1.5 w-3.5 h-3.5 rounded-full bg-white border-2 border-brand-600 group-hover:bg-brand-600 transition-colors shadow-sm"></div>
 
           <div class="glass-card p-6 rounded-2xl border border-slate-200 bg-white shadow-sm hover:border-slate-300 transition-all">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
               <h3 class="font-display text-xl font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
                 {item.role}
               </h3>
@@ -44,13 +82,35 @@ const experiences = [
               </span>
             </div>
 
-            <div class="text-sm text-slate-600 font-medium mb-3">
-              <span class="text-slate-900 font-semibold">{item.company}</span> &bull; {item.location}
+            <div class="text-sm text-slate-600 font-medium mb-3 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <a
+                href={item.companyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-brand-700 hover:text-brand-800 font-semibold underline underline-offset-4 decoration-brand-300 hover:decoration-brand-600 transition-colors"
+              >
+                {item.company}
+              </a>
+              <span>&bull;</span>
+              <span>{item.duration}</span>
+              <span>&bull;</span>
+              <span>{item.location}</span>
             </div>
 
             <p class="text-slate-600 text-sm leading-relaxed mb-4">
               {item.description}
             </p>
+
+            {item.subRoles && (
+              <div class="mb-4 pl-3 border-l-2 border-slate-200 space-y-1.5">
+                {item.subRoles.map((sub) => (
+                  <div class="text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5">
+                    <span class="font-semibold text-slate-800">{sub.title}</span>
+                    <span class="text-slate-500">{sub.period}</span>
+                  </div>
+                ))}
+              </div>
+            )}
 
             <div class="flex flex-wrap gap-2">
               {item.highlights.map((h) => (
